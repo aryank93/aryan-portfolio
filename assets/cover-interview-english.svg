@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#352318"/>
+      <stop offset="100%" stop-color="#22160F"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Outer subtle harmony rings -->
+  <circle cx="400" cy="300" r="220" fill="none" stroke="#F59E0B" stroke-opacity="0.12" stroke-width="1.5"/>
+  <circle cx="400" cy="300" r="170" fill="none" stroke="#FDE68A" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- Left ascending dialogue arch -->
+  <path d="M 150 470 C 150 250, 290 155, 430 195" fill="none" stroke="url(#gold1)" stroke-width="26" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 190 470 C 190 295, 305 215, 420 245" fill="none" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <!-- Right ascending dialogue arch -->
+  <path d="M 650 470 C 650 250, 510 155, 370 195" fill="none" stroke="url(#gold2)" stroke-width="26" stroke-linecap="round" opacity="0.88"/>
+  <path d="M 610 470 C 610 295, 495 215, 380 245" fill="none" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <!-- Soft cream meeting point highlight -->
+  <circle cx="400" cy="195" r="34" fill="#FEF3C7" fill-opacity="0.16"/>
+  <circle cx="400" cy="195" r="16" fill="#FEF3C7"/>
+  <!-- Lower floating accent dots -->
+  <circle cx="290" cy="395" r="10" fill="#F59E0B" opacity="0.7"/>
+  <circle cx="510" cy="395" r="10" fill="#FDE68A" opacity="0.7"/>
+  <line x1="250" y1="470" x2="550" y2="470" stroke="#FDE68A" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+  <!-- Subtle paper grain overlay -->
+  <rect width="800" height="600" filter="url(#grain)" pointer-events="none"/>
+</svg>
