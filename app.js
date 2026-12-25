@@ -1,12 +1,16 @@
 /* =====================================================================
    EDIT YOUR FEATURED BANNERS HERE
-   Add, remove, or reorder banner cards inside this single array.
-   Each banner is fully tappable and opens its link in a new tab.
+   Keep all banners inside this single array for easy updates.
+   - category: "tech" (AI & Tech tab, default) or "english" (English tab)
    - accent: "teal" or "amber"
+   Each banner is fully tappable and opens its link in a new tab.
    ===================================================================== */
 const BANNERS = [
+  // ---------- AI & Tech Tab (Default) ----------
   {
     id: "all-products-store",
+    category: "tech",
+    label: "AI & Tech",
     title: "All Products, Visit My Store",
     url: "https://superprofile.bio/360learninghub",
     image: "assets/cover-python-ai.jpg",
@@ -14,8 +18,12 @@ const BANNERS = [
     accent: "teal",
     cta: "Open Store",
   },
+
+  // ---------- English Tab ----------
   {
     id: "english-flashcards-part-1",
+    category: "english",
+    label: "English",
     title: "10,000 English Flashcards, Part 1",
     url: "https://superprofile.bio/vp/HeyEnglish_FlashCards",
     image: "assets/cover-vocab-builder.jpg",
@@ -26,14 +34,16 @@ const BANNERS = [
 ];
 
 /* =====================================================================
-   App Logic (Theme Toggle, Banner Renderer, Header Scroll, Footer Year)
+   App Logic (Theme Toggle, 2-Tab Switcher, Banner Renderer, Footer Year)
    ===================================================================== */
 (function () {
   const html = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
   const themeColorMeta = document.getElementById("themeColorMeta");
   const header = document.getElementById("siteHeader");
+  const bannersSection = document.getElementById("banners");
   const bannersGrid = document.getElementById("bannersGrid");
+  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
   const yearSpan = document.getElementById("year");
 
   if (yearSpan) {
@@ -93,13 +103,17 @@ const BANNERS = [
     });
   }
 
-  // ---------- Render Banner Cards ----------
-  function renderBanners() {
+  // ---------- Render Banner Cards by Tab ----------
+  function renderBanners(category) {
     if (!bannersGrid) return;
+    const items = BANNERS.filter((banner) => banner.category === category);
 
-    bannersGrid.innerHTML = BANNERS.map((banner) => {
-      const accent = banner.accent === "amber" ? "amber" : "teal";
-      return `
+    bannersGrid.classList.toggle("is-single", items.length === 1);
+
+    bannersGrid.innerHTML = items
+      .map((banner) => {
+        const accent = banner.accent === "amber" ? "amber" : "teal";
+        return `
         <a
           href="${escapeHTML(banner.url)}"
           target="_blank"
@@ -118,6 +132,7 @@ const BANNERS = [
             />
           </div>
           <div class="banner-body">
+            ${banner.label ? `<span class="banner-label">${escapeHTML(banner.label)}</span>` : ""}
             <h3 class="banner-title">${escapeHTML(banner.title)}</h3>
             <span class="banner-cta">
               ${escapeHTML(banner.cta || "Open")}
@@ -128,8 +143,43 @@ const BANNERS = [
           </div>
         </a>
       `;
-    }).join("");
+      })
+      .join("");
   }
+
+  function switchTab(category, { focus = false } = {}) {
+    if (category !== "tech" && category !== "english") return;
+
+    bannersSection.setAttribute("data-active-tab", category);
+    bannersGrid.setAttribute("aria-labelledby", `tab-${category}`);
+
+    tabButtons.forEach((btn) => {
+      const isSelected = btn.dataset.tab === category;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-selected", String(isSelected));
+      btn.setAttribute("tabindex", isSelected ? "0" : "-1");
+      if (isSelected && focus) {
+        btn.focus();
+      }
+    });
+
+    renderBanners(category);
+  }
+
+  tabButtons.forEach((btn, index) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+
+    btn.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        const nextIndex =
+          event.key === "ArrowRight"
+            ? (index + 1) % tabButtons.length
+            : (index - 1 + tabButtons.length) % tabButtons.length;
+        switchTab(tabButtons[nextIndex].dataset.tab, { focus: true });
+      }
+    });
+  });
 
   // ---------- Header Scroll Border ----------
   window.addEventListener(
@@ -142,7 +192,7 @@ const BANNERS = [
     { passive: true }
   );
 
-  // Initialize
+  // Initialize (AI & Tech tab active by default)
   initTheme();
-  renderBanners();
+  switchTab("tech");
 })();

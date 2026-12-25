@@ -6,12 +6,12 @@
   <title>Aryan — Coder and Creator of Digital PDF Guides</title>
   <meta
     name="description"
-    content="Portfolio of Aryan, coder and creator of digital PDF guides. Visit the store or explore 10,000 English Flashcards, Part 1."
+    content="Portfolio of Aryan, coder and creator of digital PDF guides. Switch between AI & Tech and English PDF resources."
   />
   <meta property="og:title" content="Aryan — Coder and Creator of Digital PDF Guides" />
   <meta
     property="og:description"
-    content="Explore Aryan's digital store and English flashcards."
+    content="Explore Aryan's AI & Tech and English PDF resources."
   />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0D1117" id="themeColorMeta" />
@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#banners">Skip to featured links</a>
+  <a class="skip-link" href="#banners">Skip to PDF guides</a>
 
   <!-- Sticky Header -->
   <header class="site-header" id="siteHeader">
@@ -41,7 +41,7 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#banners" class="nav-link">Links</a>
+        <a href="#banners" class="nav-link">Guides</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -72,7 +72,7 @@
         <p class="hero-tagline">Coder and creator of digital PDF guides</p>
         <div class="hero-actions">
           <a href="#banners" class="btn btn-primary" id="heroScrollBtn">
-            Explore Links
+            Explore Guides
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14M5 12l7 7 7-7"></path>
             </svg>
@@ -82,15 +82,56 @@
       </div>
     </section>
 
-    <!-- Featured Banner Cards Section -->
-    <section class="banners-section" id="banners" aria-labelledby="banners-heading">
+    <!-- Tabbed Digital PDF Sections (AI & Tech default + English) -->
+    <section class="banners-section" id="banners" data-active-tab="tech" aria-labelledby="banners-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="banners-heading" class="section-title">Featured Links</h2>
+          <h2 id="banners-heading" class="section-title">Digital PDF Guides</h2>
+
+          <div class="tab-switcher" role="tablist" aria-label="Content sections">
+            <span class="tab-indicator" aria-hidden="true"></span>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-tech"
+              class="tab-btn is-active"
+              aria-selected="true"
+              aria-controls="bannersGrid"
+              data-tab="tech"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>AI &amp; Tech</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-english"
+              class="tab-btn"
+              aria-selected="false"
+              aria-controls="bannersGrid"
+              data-tab="english"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>English</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Populated from BANNERS array at the top of app.js -->
-        <div class="banners-grid" id="bannersGrid"></div>
+        <!-- Separate tab content rendered from BANNERS array at the top of app.js -->
+        <div
+          class="banners-grid"
+          id="bannersGrid"
+          role="tabpanel"
+          aria-labelledby="tab-tech"
+          aria-live="polite"
+        ></div>
 
         <noscript>
           <div class="banners-grid">

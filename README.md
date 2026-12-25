@@ -2,14 +2,19 @@
 
 A fast, static, mobile-first portfolio website built with plain HTML, CSS, and vanilla JavaScript — ready for Netlify.
 
-## Editing Banner Cards
+## Separate Tabs: AI & Tech and English
 
-Open `app.js` and edit the `BANNERS` array at the top of the file to add, reorder, or update banners:
+- **AI & Tech** (default tab): shows banners with `category: "tech"`.
+- **English**: shows banners with `category: "english"`.
+
+Open `app.js` and edit the `BANNERS` array at the top of the file to add more banners under either tab:
 
 ```js
 const BANNERS = [
   {
     id: "all-products-store",
+    category: "tech", // "tech" or "english"
+    label: "AI & Tech",
     title: "All Products, Visit My Store",
     url: "https://superprofile.bio/360learninghub",
     image: "assets/cover-python-ai.jpg",
