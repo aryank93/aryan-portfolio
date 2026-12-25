@@ -1,6 +1,6 @@
 # Aryan — Digital PDF Guides Portfolio
 
-A fast, modern, single-page portfolio and digital PDF storefront built with plain HTML, CSS, and vanilla JavaScript — zero backend, zero build step, ready to deploy directly to Vercel.
+A fast, modern, single-page portfolio and digital PDF storefront built with plain HTML, CSS, and vanilla JavaScript — zero backend, zero build step, ready to deploy directly to Netlify.
 
 ## Features
 
@@ -8,8 +8,8 @@ A fast, modern, single-page portfolio and digital PDF storefront built with plai
 - **Dark & Light Theme**: Automatically respects system preference and persists your choice in `localStorage`.
 - **Single Editable Product Array**: Manage all 6 products from the `PRODUCTS` array at the very top of `app.js`.
 - **Instant Checkout Links**: Every card's **Buy Now** button opens your Superprofile or Instamojo link in a new tab.
-- **Mobile-First & Accessible**: Semantic HTML5, keyboard-navigable tabs, responsive grid, smooth animations, and `prefers-reduced-motion` support.
-- **Vercel Ready**: Includes `vercel.json` for clean static hosting and long-term asset caching.
+- **Fast & Mobile-First**: Compressed lazy-loaded images (each under 100 KB), semantic HTML5, keyboard-navigable tabs, responsive grid, smooth animations, and `prefers-reduced-motion` support.
+- **Netlify Ready**: Includes `netlify.toml` configured with `publish = "."` and no build command, plus long-term caching for `/assets/*`.
 
 ## How to Edit Your Products
 
@@ -31,9 +31,10 @@ Open `app.js` and edit the `PRODUCTS` array at the top of the file:
 }
 ```
 
-## Deploy to Vercel
+## Deploy to Netlify
 
-1. Push this repository to GitHub.
-2. Go to [vercel.com](https://vercel.com) → **Add New Project**.
-3. Import your repository (`aryan-portfolio` or `aicoder-digital-shop`).
-4. Leave the framework preset as **Other** (static site) and click **Deploy**.
+1. Push this repository to GitHub (`aryank93/aryan-portfolio`).
+2. Go to [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project**.
+3. Connect GitHub and pick **`aryank93/aryan-portfolio`**.
+4. Netlify reads `netlify.toml` automatically (publish directory: `.`, build command: empty).
+5. Click **Deploy site**.

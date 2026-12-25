@@ -216,6 +216,7 @@ const TRACK_INFO = {
               src="${escapeHTML(item.image)}"
               alt="${escapeHTML(item.title)} PDF guide cover"
               loading="lazy"
+              decoding="async"
               width="800"
               height="600"
             />
@@ -338,12 +339,6 @@ const TRACK_INFO = {
 
     elements.forEach((el) => observer.observe(el));
   }
-
-  // Preload all cover images for instant tab switching
-  PRODUCTS.forEach((item) => {
-    const img = new Image();
-    img.src = item.image;
-  });
 
   // Initialize
   initTheme();
